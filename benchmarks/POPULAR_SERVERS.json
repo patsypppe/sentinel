@@ -455,5 +455,19 @@
       "tool-description-injection",
       "tools-sorted-by-name"
     ]
+  },
+  {
+    "server": "mcp-pandoc",
+    "command": "uvx mcp-pandoc",
+    "status": "ok",
+    "tools": 1,
+    "params": 8,
+    "params_schema": 8,
+    "params_prose": 0,
+    "params_obvious": 0,
+    "params_undocumented": 0,
+    "tools_described": 1,
+    "injection_kinds": [],
+    "failed_rules": []
   }
 ]

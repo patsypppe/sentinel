@@ -86,6 +86,7 @@ SERVERS = [
     Server("arxiv", UVX + "arxiv-mcp-server"),
     Server("basic-memory", UVX + "basic-memory mcp"),
     Server("aws-documentation", UVX + "awslabs.aws-documentation-mcp-server@latest"),
+    Server("mcp-pandoc", UVX + "mcp-pandoc"),
 ]
 
 
