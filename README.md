@@ -46,6 +46,7 @@ toolgauge lint --command "npx -y @modelcontextprotocol/server-filesystem /tmp"
 It starts the server, reads its tool list, and checks names, descriptions, undocumented parameters,
 schema validity and hidden instructions. It works for old and new protocol versions and exits 1 if a
 rule fails, so it drops straight into CI.
+See [the TypeScript parameter guide](docs/USING.md#describe-parameters-in-a-typescript-tool) for a runnable example.
 
 ## Scan your own server
 

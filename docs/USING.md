@@ -4,6 +4,63 @@
 below is what turns that into something a team can run on every commit, against servers it does
 and does not own, without the gate being ignored.
 
+## Describe parameters in a TypeScript tool
+
+The TypeScript MCP SDK uses the Zod input schema to build the tool's
+`inputSchema`. Give each field a `.describe()` that says what it means and how
+to format it. Describe a nested object and its fields separately. The object
+description explains the group, while field descriptions appear on the
+individual properties in the exported schema.
+
+In a temporary npm project, install the versions used in this example:
+
+```sh
+npm install @modelcontextprotocol/sdk@1.32.3 zod@3.25.76 tsx@4.23.16
+```
+
+Save this as `lookup.ts`. It echoes its arguments and uses no external service.
+
+```typescript
+import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
+import { StdioServerTransport } from "@modelcontextprotocol/sdk/server/stdio.js";
+import { z } from "zod";
+
+const server = new McpServer({ name: "lookup-example", version: "1.0.0" });
+const filters = z.object({
+  category: z.enum(["books", "music"]).describe("Catalog section to search."),
+  limit: z.number().int().min(1).max(10).describe("Maximum items to return, from 1 to 10."),
+}).describe("Category and result limit for the lookup.");
+
+server.registerTool(
+  "lookup_catalog",
+  {
+    description: "Echo a catalog lookup request for a given section.",
+    inputSchema: {
+      searchPhrase: z.string().describe("Search phrase, for example 'field guide'."),
+      filters,
+    },
+  },
+  async (input) => ({ content: [{ type: "text", text: JSON.stringify(input) }] }),
+);
+
+async function main() {
+  await server.connect(new StdioServerTransport());
+}
+
+void main();
+```
+
+Run the linter from the same directory:
+
+```sh
+toolgauge lint --command "node_modules/.bin/tsx lookup.ts"
+```
+
+Look for a pass on `TOOLGAUGE/STYLE/parameters-are-described`. Removing the
+description from `searchPhrase` should flag `lookup_catalog.searchPhrase`. The current rule
+scores top-level inputs. It can accept a group described through its fields, but does not check each nested field separately. Review the schema's nested
+`properties` to confirm that their descriptions are present.
+
 ## Adopting it on a server that already has failures
 
 Fixing everything before turning the gate on means the gate never gets turned on.
